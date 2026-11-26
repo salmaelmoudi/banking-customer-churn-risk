@@ -1,0 +1,22 @@
+# Data & models (heavy exports)
+data/raw/
+*.csv
+*.parquet
+*.zip
+
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

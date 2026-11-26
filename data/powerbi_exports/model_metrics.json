@@ -1,0 +1,21 @@
+{
+  "model": "XGBoost",
+  "cv_roc_auc_mean": 0.6692,
+  "cv_roc_auc_std": 0.0131,
+  "n_estimators": 300,
+  "features": [
+    "credit_score",
+    "age",
+    "tenure",
+    "balance",
+    "num_products",
+    "has_cr_card",
+    "is_active_member",
+    "estimated_salary",
+    "geography_enc",
+    "gender_enc"
+  ],
+  "total_clients": 10000,
+  "churned_clients": 1697,
+  "churn_rate": 0.1697
+}
