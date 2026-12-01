@@ -7,9 +7,9 @@
 
 ## Executive Summary
 
-This project demonstrates an end-to-end machine learning solution for a retail bank experiencing a **20% annual customer churn rate**, representing millions in lost annual recurring revenue. Using XGBoost and SHAP explainability, we built a system that:
+This project demonstrates an end-to-end machine learning workflow on **synthetic banking data**. The results are illustrative and do not describe a real bank or quantify actual financial impact. Using XGBoost and SHAP explainability, the project:
 
-- **Identifies at-risk customers** before they leave (ROC-AUC 0.87)
+- **Scores churn risk** for 10,000 synthetic clients (5-fold CV ROC-AUC 0.6692 ± 0.0131)
 - **Scores credit risk** for 10,000 clients into Low/Medium/High tiers
 - **Explains every prediction** to business stakeholders using SHAP
 - **Provides interactive dashboards** for retention teams and risk managers
@@ -21,35 +21,33 @@ This project demonstrates an end-to-end machine learning solution for a retail b
 | KPI | Value |
 |-----|-------|
 | Portfolio Size | 10,000 clients |
-| Annual Churn Rate | ~20% |
-| Average Account Balance | ~$75,000 |
-| **Estimated Annual Revenue at Risk** | **~$150M** *(10K × 20% × $75K × retention factor)* |
-| High-Risk Clients (active, churn prob >60%) | ~800 clients |
+| Churn Rate in Synthetic Dataset | 16.97% |
+| Churn Model ROC-AUC (5-fold CV) | 0.6692 ± 0.0131 |
+| Credit Risk Tier — High | 5.1% |
+| Credit Risk Tier — Medium | 71.6% |
+| Credit Risk Tier — Low | 23.3% |
 
 ---
 
 ## Key Findings
 
 ### 1. Geography is the strongest churn predictor
-- **Germany:** 32% churn rate (highest)
-- **France:** 16% churn rate
-- **Spain:** 17% churn rate
-- **Action:** Launch targeted retention campaign for German clients — priority segment
+- **Germany:** 25.8% churn rate (highest in this synthetic sample)
+- **France:** 13.9% churn rate
+- **Spain:** 13.7% churn rate
+- **Analysis:** Geography is associated with different churn rates in this synthetic sample; this is not evidence of causation.
 
 ### 2. Products held = loyalty anchor
-- Clients with **1 product**: 27% churn rate
-- Clients with **2 products**: 8% churn rate
-- Clients with **3-4 products**: 83%+ churn rate (over-saturated, unhappy)
-- **Action:** Promote second-product cross-sell; investigate 3-4 product clients urgently
+- Churn varies by number of products in this synthetic sample; refer to the dashboard for the plotted rates.
+- These observational patterns are descriptive and should not be treated as causal recommendations.
 
-### 3. Active membership halves churn risk
-- Active members: 14% churn
-- Inactive members: 27% churn
-- **Action:** Re-engagement campaign for inactive members with personalized offers
+### 3. Active membership is an important model feature
+- SHAP analysis highlights active-member status among the churn model's strongest features.
+- The relationship is descriptive; it does not establish that changing membership status would reduce churn.
 
-### 4. Age 46-55: highest risk cohort
-- Cohort 46-55 shows 20%+ churn rate with highest average balances
-- **Action:** Premium client manager assignment for this segment
+### 4. Churn varies across age cohorts
+- The 56+ cohort has the highest observed churn rate (23.1%); the 46-55 cohort is 16.9%.
+- These are descriptive rates from synthetic data, not predictions of real customer behavior.
 
 ### 5. Credit Score has non-linear impact
 - Below 500: extreme churn risk
@@ -64,7 +62,7 @@ This project demonstrates an end-to-end machine learning solution for a retail b
 |--------|-------|
 | Algorithm | XGBoost Classifier |
 | Cross-Validation | 5-Fold Stratified |
-| **ROC-AUC (CV)** | **~0.87** |
+| **ROC-AUC (CV)** | **0.6692 ± 0.0131** |
 | Class Imbalance Strategy | scale_pos_weight ≈ 4.0 |
 | Features | 10 (demographics + financial behavior) |
 | Top 3 SHAP Features | Age, Num Products, Geography |
@@ -87,30 +85,27 @@ Credit Risk Score (0–1000):
   + 10% × (1 - churn_probability)       → Stability
   + 5%  × noise                         → Diversification
 
-Risk Tiers:
-  High Risk   (0–400):  ~30% of portfolio — requires immediate review
-  Medium Risk (400–650): ~40% — monitor quarterly
-  Low Risk    (650–1000): ~30% — standard relationship banking
+Risk Tiers (observed in the generated sample):
+  High Risk   :  5.1%
+  Medium Risk : 71.6%
+  Low Risk    : 23.3%
 ```
 
 ---
 
 ## Retention Strategy Recommendations
 
-### Tier 1: Immediate Action (High Risk + Active)
-- **Who:** ~800 clients (churn prob >60%, not yet churned)
-- **What:** Personal banker outreach, rate renegotiation, product upgrade
-- **Expected ROI:** Retaining 40% → $24M revenue saved annually
+### Tier 1: Review high-risk profiles
+- **Who:** Clients assigned to the high-risk tier by the illustrative model
+- **What:** Review model explanations and validate any proposed intervention with real-world data
 
-### Tier 2: Proactive Engagement (Medium Risk)
-- **Who:** ~4,000 clients
-- **What:** Digital re-engagement, cross-sell second product, loyalty rewards
-- **Expected ROI:** 10% churn reduction → $7.5M saved
+### Tier 2: Evaluate retention strategies
+- **Who:** Clients assigned to the medium-risk tier
+- **What:** Test engagement strategies in a controlled setting before deployment
 
-### Tier 3: Monitoring (Low Risk)
-- **Who:** ~5,200 clients
-- **What:** Standard NPS surveys, quarterly check-ins
-- **Expected ROI:** Maintain baseline, spot early drift
+### Tier 3: Monitor model quality
+- **Who:** Clients assigned to the low-risk tier
+- **What:** Track data quality, calibration, and performance drift before operational use
 
 ---
 

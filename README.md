@@ -7,7 +7,7 @@
 
 ## Business Problem
 
-A retail bank is losing ~20% of its customers annually to churn. The business needs to:
+This synthetic-data project explores how a retail bank could:
 1. **Predict which clients are likely to leave** before they do (save revenue)
 2. **Score credit risk** for proactive portfolio management
 3. **Explain model decisions** to business stakeholders (SHAP)
@@ -20,11 +20,11 @@ A retail bank is losing ~20% of its customers annually to churn. The business ne
 | Metric | Value |
 |--------|-------|
 | Dataset | 10,000 synthetic banking clients |
-| **XGBoost ROC-AUC (5-fold CV)** | **~0.87** |
-| Churn Rate | ~20% |
-| High Risk Clients | ~30% of portfolio |
+| **XGBoost ROC-AUC (5-fold CV)** | **0.6692 ± 0.0131** |
+| Churn Rate | 16.97% |
+| High Risk Tier | 5.1% of portfolio |
 | SQL Queries | 15 (window functions, CTEs, views) |
-| Dashboard | 3-tab Plotly HTML (offline capable) |
+| Dashboard | Interactive 3-tab Plotly HTML |
 
 ---
 
@@ -64,14 +64,18 @@ banking-customer-churn-risk/
 ## Quick Start
 
 ```bash
-# 1. Use the existing venv
-C:\Users\salma\projects\ecommerce-customer-intelligence\.venv\Scripts\activate
+# 1. Create and activate a virtual environment
+python -m venv .venv
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
 
-# 2. Run the full pipeline (5 steps, ~2 min)
+# 2. Install dependencies and run the pipeline
+pip install -r requirements.txt
 python run_pipeline.py
 
 # 3. Open the dashboard
-start dashboard/banking_risk_dashboard.html
+# Windows: start dashboard/banking_risk_dashboard.html
+# macOS/Linux: open dashboard/banking_risk_dashboard.html
 ```
 
 ---
@@ -85,7 +89,7 @@ start dashboard/banking_risk_dashboard.html
 | Cross-Validation | StratifiedKFold (5 folds) |
 | Explainability | SHAP (TreeExplainer, bar plot, beeswarm) |
 | Visualization | Plotly (interactive), Matplotlib/Seaborn (static) |
-| Dashboard | Plotly HTML (CDN, offline capable) |
+| Dashboard | Interactive Plotly HTML (loads Plotly from CDN) |
 | Database | PostgreSQL-compatible SQL (15 queries) |
 | BI Export | Power BI (star schema: fact_customers + agg tables) |
 
@@ -104,7 +108,7 @@ XGBoostClassifier
   - n_estimators=300
   - max_depth=4  
   - learning_rate=0.05
-  - scale_pos_weight=~4 (handles 20% churn rate)
+  - scale_pos_weight (handles class imbalance)
   - 5-Fold Stratified CV
         │
         ▼
@@ -148,4 +152,4 @@ model_metrics.json       → KPI cards
 
 ---
 
-*Salma El Moudi — [Portfolio](https://salma-elmoudi-portfolio.vercel.app/) | [LinkedIn](#)*
+*Salma El Moudi — [Portfolio](https://salma-elmoudi-portfolio.vercel.app/) | [LinkedIn](https://www.linkedin.com/in/salma-el-moudi-401a67265/)*
